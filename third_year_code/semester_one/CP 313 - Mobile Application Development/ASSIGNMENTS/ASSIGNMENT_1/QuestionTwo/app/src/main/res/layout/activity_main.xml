@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    >
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Student Registration Form"
+        android:gravity="center"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        />
+
+    <TextView
+        android:id="@+id/fullName"
+        android:layout_width="110dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/title"
+        android:layout_marginTop="40dp"
+        android:text="Full Name: "
+        android:textSize="22sp"
+        />
+
+    <EditText
+        android:id="@+id/etFullName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@+id/fullName"
+        android:layout_alignBaseline="@+id/fullName"
+        android:layout_marginStart="20dp"
+        android:hint="Tarim Tarim"
+        android:textSize="22sp"
+        />
+
+
+    <TextView
+        android:id="@+id/regNo"
+        android:layout_width="110dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/fullName"
+        android:layout_marginTop="20dp"
+        android:text="Reg No: "
+        android:textSize="22sp" />
+
+    <EditText
+        android:id="@+id/etRegNo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignBaseline="@+id/regNo"
+        android:layout_toEndOf="@+id/regNo"
+        android:layout_marginStart="20dp"
+        android:hint="TXX-03-XXXXX"
+        android:textSize="22sp" />
+
+    <TextView
+        android:id="@+id/course"
+        android:layout_width="110dp"
+        android:layout_height="wrap_content"
+        android:text="Course: "
+        android:layout_below="@+id/regNo"
+        android:layout_marginTop="20dp"
+        android:textSize="22sp" />
+
+    <Spinner
+        android:id="@+id/spCourse"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        android:layout_marginStart="20dp"
+        android:layout_alignBaseline="@+id/course"
+        android:layout_toEndOf="@+id/course" />
+
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/course"
+        android:layout_marginTop="50dp"
+        android:text="Submit" />
+
+
+
+
+</RelativeLayout>

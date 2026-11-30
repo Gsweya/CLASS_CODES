@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">QuestionTwo</string>
+
+    <!-- Items for the Course Spinner -->
+    <string-array name="courses">
+        <item>Select a course</item>
+        <item>BSc - Computer Science</item>
+        <item>BSC - Software Engineering</item>
+        <item>BSc - Computer Engineering</item>
+        <item>BSc - Information System</item>
+        <item>BSc - Telecommunications Engineering</item>
+    </string-array>
+</resources>
