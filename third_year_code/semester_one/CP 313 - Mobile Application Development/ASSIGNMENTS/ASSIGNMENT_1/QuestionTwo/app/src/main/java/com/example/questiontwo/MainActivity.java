@@ -3,67 +3,44 @@ package com.example.questiontwo;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+public class MainActivity extends AppCompatActivity {
 
-public class MainActivity extends  AppCompatActivity {
-
-    // Fields (not local variables) because also submitForm also needs them
-    private EditText etFullName;
-    private EditText etRegNo;
-    private Spinner spCourse;
+    EditText etName, etRegNo;
+    Spinner spCourse; // its items come from android:entries="@array/courses"
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        etFullName = findViewById(R.id.etFullName);
+        etName = findViewById(R.id.etName);
         etRegNo = findViewById(R.id.etRegNo);
         spCourse = findViewById(R.id.spCourse);
-        Button btnSubmit = findViewById(R.id.btnSubmit);
-
-        // FIll the Spinner through an adapter
-        // Data = R.array.courses
-        // Views = Android built-in row layouts for a closed and open spinner
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
-                this,
-                R.array.courses,
-                android.R.layout.simple_spinner_item);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spCourse.setAdapter(adapter);
-
-        // Anonymous inner class: its onClick() runs when Submit is tapped
-        btnSubmit.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                submitForm();
-
-            }
-        });
     }
 
-
-
-    private void submitForm() {
-
-        String fullName = etFullName.getText().toString().trim();
+    // Runs when Submit is tapped (android:onClick="submit")
+    public void submit(View v) {
+        String name = etName.getText().toString().trim();
         String regNo = etRegNo.getText().toString().trim();
-
         String course = spCourse.getSelectedItem().toString();
 
-        // SEND the data into the Intent as "extrs" (key -> value)
-        Intent intent = new Intent(MainActivity.this, DisplayActivity.class);
-        intent.putExtra(DisplayActivity.EXTRA_FULL_NAME, fullName);
-        intent.putExtra(DisplayActivity.EXTRA_REG_NO, regNo);
-        intent.putExtra(DisplayActivity.EXTRA_COURSE, course);
+        // 1. Validate: no empty field (item 0 of the Spinner is "Select a course")
+        if (name.isEmpty() || regNo.isEmpty() || spCourse.getSelectedItemPosition() == 0) {
+            Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // 2. Send the data to DisplayActivity as extras (key -> value)
+        Intent intent = new Intent(this, DisplayActivity.class);
+        intent.putExtra("name", name);
+        intent.putExtra("regNo", regNo);
+        intent.putExtra("course", course);
         startActivity(intent);
-
-
     }
 }

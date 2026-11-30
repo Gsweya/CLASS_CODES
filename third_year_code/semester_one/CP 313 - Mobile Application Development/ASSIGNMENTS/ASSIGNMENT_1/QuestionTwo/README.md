@@ -1,13 +1,9 @@
 # QuestionTwo (CP 313, Assignment 1)
 
-A two-screen Android app in Java that sends form data between activities:
-
-- **MainActivity** is a form with full name, registration number and a course `Spinner` filled from `R.array.courses`. Submit puts the values into an explicit `Intent` as extras and opens DisplayActivity.
-- **DisplayActivity** defines the extra keys (`EXTRA_FULL_NAME`, `EXTRA_REG_NO`, `EXTRA_COURSE`) that both screens use.
-
-> Work in progress: DisplayActivity does not read the extras or show them on screen yet.
+A student registration form (Full Name, Reg No, Course Spinner filled from `@array/courses`). **Submit** checks that no field is empty (Toast if one is), then sends the values as Intent extras to DisplayActivity, which shows them.
 
 Source: `app/src/main/java/com/example/questiontwo/`. Layouts: `app/src/main/res/layout/`.
+The code is explained step by step in [../STUDY_GUIDE.md](../STUDY_GUIDE.md).
 
 ## Opening it on another PC
 

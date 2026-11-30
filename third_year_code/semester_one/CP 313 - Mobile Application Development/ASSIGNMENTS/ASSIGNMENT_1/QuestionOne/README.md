@@ -1,11 +1,9 @@
 # QuestionOne (CP 313, Assignment 1)
 
-A two-screen Android app in Java:
-
-- **MainActivity** has a button that opens **SecondActivity** with an explicit `Intent`.
-- **SecondActivity** has a Back button that calls `finish()` to return to the first screen.
+Two screens. MainActivity's **Go to Second Screen** button opens SecondActivity with an explicit Intent; SecondActivity's **Back** button calls `finish()` to return.
 
 Source: `app/src/main/java/com/example/questionone/`. Layouts: `app/src/main/res/layout/`.
+The code is explained step by step in [../STUDY_GUIDE.md](../STUDY_GUIDE.md).
 
 ## Opening it on another PC
 
