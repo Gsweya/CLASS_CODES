@@ -2,6 +2,7 @@ package com.example.questionone;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -11,10 +12,15 @@ public class SecondActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_second);
-    }
 
-    // Runs when Back is tapped (android:onClick="goBack" in activity_second.xml)
-    public void goBack(View v) {
-        finish(); // close this screen -> MainActivity shows again
+        Button btnBack = findViewById(R.id.btnBack);
+
+        // Runs when Back is tapped
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish(); // close this screen -> MainActivity shows again
+            }
+        });
     }
 }

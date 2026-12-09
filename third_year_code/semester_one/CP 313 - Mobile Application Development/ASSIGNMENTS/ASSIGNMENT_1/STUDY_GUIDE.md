@@ -3,8 +3,8 @@
 All four apps use the **same simple pattern**, so you only have to memorise it once:
 
 1. **Layout** = a vertical `LinearLayout` (views stack top to bottom).
-2. **Button click** = `android:onClick="methodName"` in the XML.
-3. **Java** = a matching method `public void methodName(View v) { ... }` in the Activity.
+2. **Button** = give it an id in the XML: `android:id="@+id/btnName"` (no `android:onClick`).
+3. **Java** = find the button in `onCreate()` and attach a listener: `btnName.setOnClickListener(new View.OnClickListener() { ... })`.
 4. **Every Activity** must be declared in `AndroidManifest.xml`.
 
 ---
@@ -18,10 +18,15 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);         // always first
         setContentView(R.layout.activity_main);     // show the XML layout
-    }
 
-    public void myButton(View v) {                  // android:onClick="myButton"
-        // what happens on click
+        Button btnMy = findViewById(R.id.btnMy);    // android:id="@+id/btnMy"
+
+        btnMy.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // what happens on click
+            }
+        });
     }
 }
 ```
@@ -32,7 +37,8 @@ public class MainActivity extends AppCompatActivity {
 | `onCreate()` | Called once when the screen is created. Set up views here. |
 | `setContentView(R.layout.x)` | Loads `res/layout/x.xml` as the screen. |
 | `findViewById(R.id.y)` | Gets the Java object for the view with `android:id="@+id/y"`. |
-| `android:onClick="m"` | Android calls `public void m(View v)` on click. Method must be **public**, return **void**, take **one `View`**. |
+| `setOnClickListener(new View.OnClickListener() { ... })` | Attaches a click listener to the button. Android calls its `onClick(View v)` on every tap. |
+| `MainActivity.this` | Inside the listener, plain `this` means the listener object, so use `MainActivity.this` when you need the Activity (for an `Intent` or a `Toast`). |
 
 Manifest entry for a second screen:
 
@@ -54,19 +60,27 @@ Manifest entry for a second screen:
 **Task:** MainActivity has "Go to Second Screen"; SecondActivity has "Back".
 
 ```java
-// MainActivity
-public void goToSecond(View v) {
-    Intent intent = new Intent(this, SecondActivity.class);
-    startActivity(intent);
-}
+// MainActivity (inside onCreate)
+Button btnGo = findViewById(R.id.btnGo);
+btnGo.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+        startActivity(intent);
+    }
+});
 
-// SecondActivity
-public void goBack(View v) {
-    finish();
-}
+// SecondActivity (inside onCreate)
+Button btnBack = findViewById(R.id.btnBack);
+btnBack.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        finish();
+    }
+});
 ```
 
-- `new Intent(this, SecondActivity.class)` — "from this screen, to SecondActivity".
+- `new Intent(MainActivity.this, SecondActivity.class)` — "from this screen, to SecondActivity".
 - `startActivity(intent)` — opens it on top (Android keeps a **back stack** of screens).
 - `finish()` — closes the current screen, so the one under it (MainActivity) shows again. No new Intent is needed to go back.
 
@@ -91,22 +105,25 @@ and point the Spinner at it in the layout: `android:entries="@array/courses"`.
 **MainActivity — read, validate, send:**
 
 ```java
-public void submit(View v) {
-    String name   = etName.getText().toString().trim();
-    String regNo  = etRegNo.getText().toString().trim();
-    String course = spCourse.getSelectedItem().toString();
+btnSubmit.setOnClickListener(new View.OnClickListener() {      // inside onCreate
+    @Override
+    public void onClick(View v) {
+        String name   = etName.getText().toString().trim();
+        String regNo  = etRegNo.getText().toString().trim();
+        String course = spCourse.getSelectedItem().toString();
 
-    if (name.isEmpty() || regNo.isEmpty() || spCourse.getSelectedItemPosition() == 0) {
-        Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
-        return;                                   // stop here, don't open the next screen
+        if (name.isEmpty() || regNo.isEmpty() || spCourse.getSelectedItemPosition() == 0) {
+            Toast.makeText(MainActivity.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+            return;                               // stop here, don't open the next screen
+        }
+
+        Intent intent = new Intent(MainActivity.this, DisplayActivity.class);
+        intent.putExtra("name", name);
+        intent.putExtra("regNo", regNo);
+        intent.putExtra("course", course);
+        startActivity(intent);
     }
-
-    Intent intent = new Intent(this, DisplayActivity.class);
-    intent.putExtra("name", name);
-    intent.putExtra("regNo", regNo);
-    intent.putExtra("course", course);
-    startActivity(intent);
-}
+});
 ```
 
 **DisplayActivity — receive and show:**
@@ -131,52 +148,64 @@ tvDetails.setText("Full Name: " + name + "\nReg No: " + regNo + "\nCourse: " + c
 
 The difference from Q2: data goes **back** to the screen that opened it.
 
-**MainActivity — launch and wait for the answer:**
+**MainActivity — open the screen and wait for the answer:**
 
 ```java
-ActivityResultLauncher<Intent> launcher = registerForActivityResult(
-        new ActivityResultContracts.StartActivityForResult(),
-        result -> {                                        // runs when ColorActivity closes
-            if (result.getResultCode() == RESULT_OK) {
-                Intent data = result.getData();
-                tvColour.setText(data.getStringExtra("name"));
-                tvColour.setBackgroundColor(data.getIntExtra("colour", Color.WHITE));
-            }
-        });
+// inside onCreate
+btnChoose.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent intent = new Intent(MainActivity.this, ColorActivity.class);
+        startActivityForResult(intent, 1);          // NOT startActivity; 1 = request code
+    }
+});
 
-public void chooseColour(View v) {
-    launcher.launch(new Intent(this, ColorActivity.class)); // launch, NOT startActivity
+// a separate method in MainActivity: runs when ColorActivity closes
+@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+
+    if (requestCode == 1 && resultCode == RESULT_OK) {
+        tvColour.setText(data.getStringExtra("name"));
+        tvColour.setBackgroundColor(data.getIntExtra("colour", Color.WHITE));
+    }
 }
 ```
 
 **ColorActivity — send the answer and close:**
 
 ```java
-public void pickRed(View v)   { sendBack("Red", Color.RED); }
-public void pickGreen(View v) { sendBack("Green", Color.GREEN); }
-public void pickBlue(View v)  { sendBack("Blue", Color.BLUE); }
+// inside onCreate: one listener per button (btnGreen and btnBlue are the same with their colour)
+btnRed.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        sendBack("Red", Color.RED);
+    }
+});
 
 private void sendBack(String name, int colour) {
     Intent result = new Intent();          // no target: just a "parcel" for the data
     result.putExtra("name", name);
     result.putExtra("colour", colour);
     setResult(RESULT_OK, result);          // 1. attach the answer
-    finish();                              // 2. close -> the launcher's code runs
+    finish();                              // 2. close -> MainActivity's onActivityResult runs
 }
 ```
 
-- `registerForActivityResult(...)` — must be a **field** (created before the screen starts), not inside a click method.
-- `result -> { ... }` is a **lambda**: a short way to write the callback.
+- `startActivityForResult(intent, 1)` — opens the screen **and** asks for an answer. `1` is the **request code**: any number you choose, used to recognise the answer.
+- `onActivityResult(requestCode, resultCode, data)` — Android calls it when the opened screen closes. `data` is the Intent that ColorActivity passed to `setResult`.
 - `RESULT_OK` — the user picked a colour. If they press Back instead, the code is `RESULT_CANCELED` and nothing changes.
 - `Color.RED` etc. are ready-made `int` colours. `getIntExtra(key, default)` needs a default value.
 
-> **Older exam-style alternative** (deprecated but still works): `startActivityForResult(intent, 1);` plus overriding `onActivityResult(int requestCode, int resultCode, Intent data)`. Use the launcher unless your lecturer asks for the old way.
+> `startActivityForResult` is marked **deprecated** (Android Studio strikes it through) but still works. The newer way is `registerForActivityResult(...)` with an `ActivityResultLauncher`; it does the same job with more code.
 
 ---
 
 ## Question Four — Implicit Intents (other apps do the work)
 
 **Task:** One EditText + 4 buttons: open website, dial number, share text, email a fixed address.
+
+Each block below sits inside that button's `onClick(View v)` (`btnWebsite`, `btnDial`, `btnShare`, `btnEmail`):
 
 ```java
 // 1. Website
@@ -221,6 +250,6 @@ Memorise it as **action + data**:
 ## Quick checklist before running
 
 - [ ] Every Activity is in `AndroidManifest.xml`.
-- [ ] Each `android:onClick="x"` has a matching `public void x(View v)`.
+- [ ] Each button has an `android:id` and a `setOnClickListener(...)` in `onCreate()`.
 - [ ] Each `findViewById(R.id.y)` has a matching `android:id="@+id/y"`.
 - [ ] `putExtra` and `get...Extra` use the **same keys**.

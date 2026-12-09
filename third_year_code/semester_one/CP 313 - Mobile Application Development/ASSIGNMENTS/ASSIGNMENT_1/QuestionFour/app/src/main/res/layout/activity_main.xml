@@ -14,25 +14,25 @@
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="openWebsite"
+        android:id="@+id/btnWebsite"
         android:text="Open Website" />
 
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="dialNumber"
+        android:id="@+id/btnDial"
         android:text="Dial Number" />
 
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="shareText"
+        android:id="@+id/btnShare"
         android:text="Share Text" />
 
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="sendEmail"
+        android:id="@+id/btnEmail"
         android:text="Send Email" />
 
 </LinearLayout>

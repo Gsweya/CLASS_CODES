@@ -9,19 +9,19 @@
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="pickRed"
+        android:id="@+id/btnRed"
         android:text="Red" />
 
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="pickGreen"
+        android:id="@+id/btnGreen"
         android:text="Green" />
 
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="pickBlue"
+        android:id="@+id/btnBlue"
         android:text="Blue" />
 
 </LinearLayout>
