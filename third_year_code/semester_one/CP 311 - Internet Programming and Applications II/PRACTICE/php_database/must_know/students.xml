@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample data for 3_read_xml.php -->
+<students>
+    <student id="1">
+        <full_name>Grace Mollel</full_name>
+        <reg_no>T24-101</reg_no>
+        <email>grace.mollel@example.com</email>
+        <course>BSc CS</course>
+    </student>
+    <student id="2">
+        <full_name>Hassan Ally</full_name>
+        <reg_no>T24-102</reg_no>
+        <email>hassan.ally@example.com</email>
+        <course>BSc SE</course>
+    </student>
+    <student id="3">
+        <full_name>Lucy Mrema</full_name>
+        <reg_no>T24-103</reg_no>
+        <email>lucy.mrema@example.com</email>
+        <course>BSc CS</course>
+    </student>
+    <student id="4">
+        <full_name>Daudi Komba</full_name>
+        <reg_no>T24-104</reg_no>
+        <email></email>
+        <course>BSc IS</course>
+    </student>
+</students>

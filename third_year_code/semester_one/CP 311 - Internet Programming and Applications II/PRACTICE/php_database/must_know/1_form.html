@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!--
+    MUST KNOW 1: take input from a form and save it in the database.
+    1_form.html -> the form.  action="1_save.php" sends the data there.
+    1_save.php  -> reads $_POST and INSERTs it.
+    The "name" of each input becomes the key in $_POST:  name="full_name" -> $_POST['full_name']
+-->
+<html>
+<head>
+    <title>Register student</title>
+</head>
+<body>
+    <h2>Register student</h2>
+
+    <form action="1_save.php" method="post">
+        Full name: <input type="text" name="full_name"><br><br>
+        Reg no: <input type="text" name="reg_no"><br><br>
+        Email: <input type="text" name="email"><br><br>
+        <input type="submit" name="submit" value="Save">
+    </form>
+</body>
+</html>
