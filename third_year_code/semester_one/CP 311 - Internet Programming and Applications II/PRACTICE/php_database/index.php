@@ -29,6 +29,16 @@
         <li><a href="activity/index.php">Student Manager</a> - list, search, register, edit, delete</li>
     </ul>
 
+    <h2>Retrieve and show records (list and table)</h2>
+    <ol>
+        <li><a href="show_in_table/1_print_list.php">Print each student on a line, and as a list</a></li>
+        <li><a href="show_in_table/2_table_procedural.php">Students in a table - MySQLi Procedural</a></li>
+        <li><a href="show_in_table/3_table_oop.php">Students in a table - MySQLi OOP</a></li>
+        <li><a href="show_in_table/4_table_pdo.php">Students in a table - PDO</a></li>
+        <li><a href="show_in_table/5_table_html_style.php">Table written as HTML with PHP inside</a></li>
+        <li><a href="show_in_table/6_search_table.php">Search by name, results in a table</a></li>
+    </ol>
+
     <h2>Must know</h2>
     <ol>
         <li><a href="must_know/1_form.html">Take input from a form and save it in the database</a></li>

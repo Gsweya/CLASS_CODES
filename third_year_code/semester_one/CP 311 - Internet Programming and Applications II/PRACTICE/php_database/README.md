@@ -28,6 +28,7 @@ If your MySQL has a password, change it in the connect line of the file you are 
 | `Database.php` | The reusable Database class (slide 31) |
 | `lecture/` | One file for each code example on the slides |
 | `activity/` | Classroom activity: Student Manager (list, search, add, edit, delete) |
+| `show_in_table/` | Retrieve records and show them as a list or an HTML table |
 | `must_know/` | The 5 must-know tasks |
 
 ---
@@ -51,6 +52,35 @@ If your MySQL has a password, change it in the connect line of the file you are 
 | `13_database_class.php` | 32 | `require_once "../Database.php"`, `new Database()`, `connect()` |
 
 Files 09, 10 and 11 add a student **every time you open them**. File 12 updates the student with `id = 1`; its DELETE lines are commented out so you don't lose data by accident.
+
+---
+
+## Retrieve and show records (list and table)
+
+| File | What it shows |
+|---|---|
+| `1_print_list.php` | `while` + `echo` one line per student, then the same rows inside `<ol><li>` |
+| `2_table_procedural.php` | Table with MySQLi Procedural, `mysqli_num_rows()` for "No students found" |
+| `3_table_oop.php` | Table with MySQLi OOP, `$result->num_rows` |
+| `4_table_pdo.php` | Table with PDO, `fetchAll()` + `foreach` |
+| `5_table_html_style.php` | Normal HTML table with `<?php while (...) { ?> ... <?php } ?>` inside |
+| `6_search_table.php` | Search form (`$_GET`) + `LIKE ?` prepared statement, results in a table |
+
+### The table pattern
+
+```php
+echo "<table border='1'>";
+echo "<tr><th>ID</th><th>Full name</th></tr>";    // 1. heading row once, before the loop
+
+while ($row = $result->fetch_assoc()) {           // 2. one loop turn = one student
+    echo "<tr>";
+    echo "<td>" . $row['id'] . "</td>";           // 3. one <td> per column
+    echo "<td>" . $row['full_name'] . "</td>";
+    echo "</tr>";
+}
+
+echo "</table>";                                  // 4. close the table after the loop
+```
 
 ---
 
